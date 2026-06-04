@@ -29,4 +29,4 @@ jobs:
         pip install mlflow
 
     - name: Train Model using MLflow
-      run: mlflow run MLProject
+      run: mlflow run MLProject --env-manager local
