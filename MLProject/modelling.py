@@ -25,43 +25,43 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 # TRAINING
-    model = RandomForestClassifier(
-        random_state=42
-    )
+model = RandomForestClassifier(
+    random_state=42
+)
 
-    model.fit(X_train, y_train)
+model.fit(X_train, y_train)
 
-    y_pred = model.predict(X_test)
+y_pred = model.predict(X_test)
 
-    accuracy = accuracy_score(
-        y_test,
-        y_pred
-    )
+accuracy = accuracy_score(
+    y_test,
+    y_pred
+)
 
-    print(f"Accuracy: {accuracy}")
+print(f"Accuracy: {accuracy}")
 
-    # Log parameter
-    mlflow.log_param(
-        "random_state",
-        42
-    )
+# Log parameter
+mlflow.log_param(
+    "random_state",
+    42
+)
 
-    # Log metric
-    mlflow.log_metric(
-        "accuracy",
-        accuracy
-    )
+# Log metric
+mlflow.log_metric(
+    "accuracy",
+    accuracy
+)
 
-    # Signature
-    signature = infer_signature(
-        X_train,
-        model.predict(X_train)
-    )
+# Signature
+signature = infer_signature(
+    X_train,
+    model.predict(X_train)
+)
 
-    # Save model ke MLflow
-    mlflow.sklearn.log_model(
-        sk_model=model,
-        artifact_path="model",
-        signature=signature,
-        input_example=X_train.head(5)
-    )
+# Save model ke MLflow
+mlflow.sklearn.log_model(
+    sk_model=model,
+    artifact_path="model",
+    signature=signature,
+    input_example=X_train.head(5)
+)
