@@ -7,18 +7,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 from mlflow.models.signature import infer_signature
 
-# =====================================
-# SET EXPERIMENT
-# =====================================
-
-mlflow.set_experiment(
-    "Employee_Attrition_Experiment"
-)
-
-# =====================================
 # LOAD DATA
-# =====================================
-
 df = pd.read_csv(
     "Employee-Attrition-Dataset_preprocessing/employee_attrition_processed.csv"
 )
@@ -26,10 +15,7 @@ df = pd.read_csv(
 X = df.drop("Attrition", axis=1)
 y = df["Attrition"]
 
-# =====================================
 # SPLIT DATA
-# =====================================
-
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -38,12 +24,7 @@ X_train, X_test, y_train, y_test = train_test_split(
     stratify=y
 )
 
-# =====================================
 # TRAINING
-# =====================================
-
-with mlflow.start_run():
-
     model = RandomForestClassifier(
         random_state=42
     )
