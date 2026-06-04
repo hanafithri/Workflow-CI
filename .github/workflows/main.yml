@@ -7,23 +7,26 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
-
     - name: Checkout
       uses: actions/checkout@v4
 
     - name: Setup Python
       uses: actions/setup-python@v5
-
       with:
         python-version: "3.11"
 
+    - name: Setup Miniconda
+      uses: conda-incubator/setup-miniconda@v3
+      with:
+        auto-update-conda: true
+        python-version: 3.11
+
     - name: Install Dependencies
       run: |
-        pip install -r MLProject/requirements.txt
+        pip install mlflow
 
     - name: Train Model using MLflow
       run: mlflow run MLProject
