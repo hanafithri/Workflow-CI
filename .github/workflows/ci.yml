@@ -26,4 +26,4 @@ jobs:
         pip install -r MLProject/requirements.txt
 
     - name: Train Model using MLflow
-      run: mlflow run .
+      run: mlflow run MLProject
